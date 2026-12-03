@@ -58,6 +58,7 @@ spec:
                       - /policies
                       - /data-transfer
                       - /connectors
+                      - /resources
                       type: string
                     type:
                       enum:
@@ -69,6 +70,9 @@ spec:
                   - resource
                   - type
                   type: object
+                  x-kubernetes-validations:
+                  - message: /resources access policies only support the read action
+                    rule: self.resource != '/resources' || self.action == 'read'
                 type: array
               clusterRef:
                 properties:
@@ -153,6 +157,7 @@ spec:
                       - /data
                       - /policies
                       - /data-transfer
+                      - /resources
                       type: string
                     type:
                       enum:
@@ -164,6 +169,9 @@ spec:
                   - resource
                   - type
                   type: object
+                  x-kubernetes-validations:
+                  - message: /resources access policies only support the read action
+                    rule: self.resource != '/resources' || self.action == 'read'
                 type: array
               clusterRef:
                 properties:

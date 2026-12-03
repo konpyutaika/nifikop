@@ -2,6 +2,8 @@
 
 ### Added
 
+- [PR #780](https://github.com/konpyutaika/nifikop/pull/780) - **[Operator/NifiUser]** Add the read-only `/resources` access policy resource.
+
 ### Changed
 
 ### Fixed Bugs

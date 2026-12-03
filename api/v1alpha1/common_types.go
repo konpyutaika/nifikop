@@ -171,14 +171,16 @@ type ResourceReference struct {
 	Namespace string `json:"namespace,omitempty"`
 }
 
+// +kubebuilder:validation:XValidation:rule="self.resource != '/resources' || self.action == 'read'",message="/resources access policies only support the read action"
 type AccessPolicy struct {
 	// +kubebuilder:validation:Enum={"global","component"}
 	// type defines the kind of access policy, could be "global" or "component".
 	Type AccessPolicyType `json:"type"`
 	// +kubebuilder:validation:Enum={"read","write"}
-	// action defines the kind of action that will be granted, could be "read" or "write"
+	// action defines the kind of action that will be granted, could be "read" or "write".
+	// The /resources policy only supports the "read" action.
 	Action AccessPolicyAction `json:"action"`
-	// +kubebuilder:validation:Enum={"/system","/flow","/controller","/parameter-context","/provenance","/restricted-components","/policies","/tenants","/site-to-site","/proxy","/counters","/","/operation","/provenance-data","/data","/policies","/data-transfer"}
+	// +kubebuilder:validation:Enum={"/system","/flow","/controller","/parameter-context","/provenance","/restricted-components","/policies","/tenants","/site-to-site","/proxy","/counters","/","/operation","/provenance-data","/data","/policies","/data-transfer","/resources"}
 	// resource defines the kind of resource targeted by this access policies, please refer to the following page:
 	// https://nifi.apache.org/docs/nifi-docs/html/administration-guide.html#access-policies
 	Resource AccessPolicyResource `json:"resource"`
@@ -243,6 +245,8 @@ const (
 	ProxyAccessPolicyResource AccessPolicyResource = "/proxy"
 	// About counters.
 	CountersAccessPolicyResource AccessPolicyResource = "/counters"
+	// Allows users to view resources.
+	ResourcesAccessPolicyResource AccessPolicyResource = "/resources"
 
 	// Component
 	// About the component configuration details.
