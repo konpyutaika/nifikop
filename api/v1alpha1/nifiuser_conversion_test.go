@@ -92,6 +92,11 @@ func createNifiUser() *NifiUser {
 					ComponentType: "type",
 					ComponentId:   "id",
 				},
+				{
+					Type:     GlobalAccessPolicyType,
+					Action:   ReadAccessPolicyAction,
+					Resource: ResourcesAccessPolicyResource,
+				},
 			},
 		},
 		Status: NifiUserStatus{

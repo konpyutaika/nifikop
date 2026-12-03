@@ -83,6 +83,11 @@ func createNifiUserGroup() *NifiUserGroup {
 					ComponentType: "type",
 					ComponentId:   "id",
 				},
+				{
+					Type:     GlobalAccessPolicyType,
+					Action:   ReadAccessPolicyAction,
+					Resource: ResourcesAccessPolicyResource,
+				},
 			},
 		},
 		Status: NifiUserGroupStatus{

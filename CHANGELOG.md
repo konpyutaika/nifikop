@@ -2,6 +2,8 @@
 
 ### Added
 
+- **[Operator/NifiUser]** Add the read-only `/resources` access policy resource.
+
 ### Changed
 
 ### Fixed Bugs
