@@ -1200,6 +1200,10 @@ func (r *Reconciler) reconcileNifiUsersAndGroups(log zap.Logger) error {
 				AccessPolicies: []v1.AccessPolicy{
 					// Global
 					{Type: v1.GlobalAccessPolicyType, Action: v1.ReadAccessPolicyAction, Resource: v1.ProxyAccessPolicyResource},
+					// NiFi 2.x NAR Manager: on startup, each non-coordinator node lists and downloads NARs from the
+					// cluster coordinator (GET /nifi-api/controller/nar-manager/nars[/{id}/content]) using its own
+					// node identity. Both endpoints require read on /controller.
+					{Type: v1.GlobalAccessPolicyType, Action: v1.ReadAccessPolicyAction, Resource: v1.ControllerAccessPolicyResource},
 					// Root process group
 					{Type: v1.ComponentAccessPolicyType, Action: v1.ReadAccessPolicyAction, Resource: v1.ProvenanceDataAccessPolicyResource, ComponentType: v1.ProcessGroupType},
 					{Type: v1.ComponentAccessPolicyType, Action: v1.WriteAccessPolicyAction, Resource: v1.ProvenanceDataAccessPolicyResource, ComponentType: v1.ProcessGroupType},

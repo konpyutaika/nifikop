@@ -56,7 +56,8 @@
                   "items": [
                     "3_manage_nifi/1_manage_clusters/1_deploy_cluster/6_users_authorization/1_custom_user_authorizer"
                   ]
-                }
+                },
+                "3_manage_nifi/1_manage_clusters/1_deploy_cluster/7_nar_manager"
               ]
             },
             {

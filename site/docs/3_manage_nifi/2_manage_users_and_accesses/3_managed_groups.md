@@ -48,6 +48,17 @@ And the rest of the stuff will be reconciled and managed as described for `NifiU
 :::note
 There is one more group that is created and managed by the operator, this is the **managed-nodes** group, for each node a `NifiUser` is created, and we automatically add them to this group to give them the right list of accesses.
 
+The **managed-nodes** group grants the following policies:
+
+| Type        | Action       | Resource                            | Why the nodes need it                                                                                        |
+| ----------- | ------------ | ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `global`    | read         | `/proxy`                            | Proxying user requests between nodes.                                                                        |
+| `global`    | read         | `/controller`                       | NiFi 2.x NAR Manager: syncing custom NARs from the cluster coordinator at startup. See [NAR Manager (NiFi 2.x)](../1_manage_clusters/1_deploy_cluster/7_nar_manager.md). |
+| `component` | read / write | `/provenance-data` (root process group) | Provenance queries replicated across the cluster.                                                        |
+| `component` | read / write | `/data` (root process group)        | Data access, such as listing and emptying queues, replicated across the cluster.                             |
+
+Each node `NifiUser` also has read and write on the `/proxy` global policy directly.
+
 To get the list of managed groups just check the list of `NifiUserGroup`:
 
 ```console

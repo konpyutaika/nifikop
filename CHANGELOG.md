@@ -2,9 +2,13 @@
 
 ### Added
 
+- [PR #XXX](https://github.com/konpyutaika/nifikop/pull/XXX) - **[Documentation]** Add a NAR Manager (NiFi 2.x) page that covers the permissions nodes need, NAR repository persistence and troubleshooting.
+
 ### Changed
 
 ### Fixed Bugs
+
+- [PR #XXX](https://github.com/konpyutaika/nifikop/pull/XXX) - **[Operator/NifiCluster]** Grant read on `/controller` to the `managed-nodes` group so that NiFi 2.x nodes can sync NARs installed through the NAR Manager from the cluster coordinator at startup.
 
 ### Deprecated
 
