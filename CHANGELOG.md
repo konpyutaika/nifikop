@@ -2,9 +2,13 @@
 
 ### Added
 
+- [PR #790](https://github.com/konpyutaika/nifikop/pull/790) - **[Documentation]** Add a NAR Manager (NiFi 2.x) page that covers the `/controller` permission nodes need, a workaround for v1.18.0 and earlier, and keeping NARs across pod restarts.
+
 ### Changed
 
 ### Fixed Bugs
+
+- [PR #790](https://github.com/konpyutaika/nifikop/pull/790) - **[Operator/NifiCluster]** Grant read on `/controller` to the `managed-nodes` group so that NiFi 2.x nodes can sync NARs installed through the NAR Manager from the cluster coordinator at startup.
 
 ### Deprecated
 
