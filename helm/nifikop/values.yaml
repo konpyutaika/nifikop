@@ -87,6 +87,8 @@ metrics:
   ## if true deploy service for metrics access
   enabled: false
   port: 9090
+  ## if true serve metrics over HTTPS with authn/authz, if false over plain HTTP
+  secure: true
 
 logLevel: Info
 logEncoding: json

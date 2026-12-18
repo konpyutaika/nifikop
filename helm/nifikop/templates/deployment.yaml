@@ -86,6 +86,7 @@ spec:
             - /manager
           args:
             - -metrics-bind-address=:{{ .Values.metrics.port }}
+            - -metrics-secure={{ .Values.metrics.secure }}
             - -leader-elect
             - -cert-manager-enabled={{ .Values.certManager.enabled }}
             - -webhook-enabled={{ .Values.webhook.enabled }}
