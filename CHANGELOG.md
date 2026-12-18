@@ -2,6 +2,8 @@
 
 ### Added
 
+- [PR #791](https://github.com/konpyutaika/nifikop/pull/791) - **[Helm Chart]** Add `metrics.secure` to pass `-metrics-secure` to the operator, so metrics can be served over plain HTTP.
+
 ### Changed
 
 ### Fixed Bugs
