@@ -95,6 +95,10 @@ func (c *certManager) ReconcilePKI(ctx context.Context, logger zap.Logger, schem
 		}
 	}
 
+	if err := c.reissueUserCertificatesIfCAChanged(ctx, logger); err != nil {
+		return err
+	}
+
 	// Ensure controller and node certificate secrets exist and are populated before
 	// the cluster reconciler creates or updates NiFi pods.
 	for _, o := range resources {
