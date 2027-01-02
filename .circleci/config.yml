@@ -31,7 +31,7 @@ orbs:
     executors:
       operator-build:
         docker:
-          - image: ghcr.io/konpyutaika/docker-images/nifikop-build:1.27.1@sha256:3cdb95e36363eb6b73880703c1de353bfd732ca585c96857265cf8fda262badf
+          - image: ghcr.io/konpyutaika/docker-images/nifikop-build:1.27.5@sha256:9f5637993b8632182ec4c7a88cf7d4d5ae1bbe881f1d5b1b09a9c9d804a88078
     # Define jobs list
     jobs:
       # Build job, which build operator docker image (with operator-sdk build)

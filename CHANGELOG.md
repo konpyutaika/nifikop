@@ -4,6 +4,8 @@
 
 ### Changed
 
+- [PR #800](https://github.com/konpyutaika/nifikop/pull/800) - **[Operator]** Upgrade golang to 1.27.5.
+
 ### Fixed Bugs
 
 ### Deprecated
